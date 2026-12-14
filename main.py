@@ -1,11 +1,26 @@
 import os, requests, time
-TOKEN = os.getenv("TELEGRAM_BOT_TOKEN") or os.getenv("BOT_TOKEN")
-URL = f"https://api.telegram.org/bot{TOKEN}/"
-def api(m,d=None): return requests.post(URL+m, data=d).json()
-def send(c,t,r=None):
-    d={"chat_id":c,"text":t}
-    if r: d["reply_to_message_id"]=r
-    return api("sendMessage",d)
-def dele(c,m): api("deleteMessage",{"chat_id":c,"message_id":m})
-active=set()
-replies={"هلا":"هلاااا 🎀 نورت","كيفك":"انا تمام وانت كيفك؟ 😍","شكرا":"العفو حبيبي ❤️","احبك":"وانا احبك اكثر 🎀","من انت":"انا لولو 🎀
+
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+URL = f"https://api.telegram.org/bot{TOKEN}"
+
+def api(method, data=None):
+    return requests.post(f"{URL}/{method}", json=data).json()
+
+offset = 0
+while True:
+    try:
+        res = api("getUpdates", {"offset": offset, "timeout": 30})
+        for u in res.get("result", []):
+            offset = u["update_id"] + 1
+            msg = u.get("message")
+            if not msg:
+                continue
+            chat_id = msg["chat"]["id"]
+            text = msg.get("text", "")
+            if text == "/start":
+                api("sendMessage", {"chat_id": chat_id, "text": "هلااا نورت"})
+            else:
+                api("sendMessage", {"chat_id": chat_id, "text": "تمام وانت كيفك؟"})
+    except Exception as e:
+        print(e)
+        time.sleep(2)
