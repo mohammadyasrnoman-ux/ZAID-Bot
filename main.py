@@ -1,4 +1,10 @@
 import os, requests, time
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
+def keep_alive():
+    port = int(os.environ.get("PORT", 10000))
+    HTTPServer(("0.0.0.0", port), BaseHTTPRequestHandler).serve_forever()
+threading.Thread(target=keep_alive, daemon=True).start()
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 URL = f"https://api.telegram.org/bot{TOKEN}"
