@@ -1,7 +1,7 @@
 import os, random, requests
 from flask import Flask, request
 app = Flask(__name__)
-TOKEN = os.environ.get("BOT_TOKEN")
+TOKEN = os.environ.get("TOKEN")
 GEMINI = os.environ.get("GEMINI_API_KEY")
 admins=set(); points={}; warns={}
 requests.get(f"https://api.telegram.org/bot{TOKEN}/setWebhook",params={"url":"https://zaid-bot.onrender.com/webhook"})
