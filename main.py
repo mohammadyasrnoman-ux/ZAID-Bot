@@ -4,6 +4,7 @@ app = Flask(__name__)
 TOKEN = os.environ.get("BOT_TOKEN")
 GEMINI = os.environ.get("GEMINI_API_KEY")
 admins=set(); points={}; warns={}
+requests.get(f"https://api.telegram.org/bot{TOKEN}/setWebhook",params={"url":"https://zaid-bot.onrender.com/webhook"})
 Q=[("عاصمة اليمن؟","صنعاء"),("2+2؟","4"),("عاصمة السعودية؟","الرياض")]
 def send(c,t):
     requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",json={"chat_id":c,"text":t})
